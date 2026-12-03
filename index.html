@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f4">
+  <title>给你的一封小小情书</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: #493735;
+      background: #fff7f4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 15% 15%, #ffe1dc 0, transparent 34%),
+        radial-gradient(ellipse at 90% 85%, #f9dce6 0, transparent 32%),
+        #fff7f4;
+    }
+
+    main {
+      width: min(100%, 440px);
+      padding: 42px 30px 34px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(220, 160, 150, 0.25);
+      border-radius: 28px;
+      box-shadow: 0 18px 55px rgba(120, 70, 65, 0.12);
+    }
+
+    .heart {
+      margin: 0 0 16px;
+      color: #e78383;
+      font-size: 46px;
+      line-height: 1;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 7vw, 32px);
+      letter-spacing: 0.04em;
+    }
+
+    .intro {
+      margin: 14px 0 26px;
+      color: #947a75;
+      font-size: 14px;
+    }
+
+    .note {
+      padding: 22px 18px;
+      border-radius: 18px;
+      background: #fff5f2;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .note p {
+      margin: 0;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 13px 24px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: #df8582;
+      font: inherit;
+      cursor: pointer;
+      box-shadow: 0 7px 18px rgba(223, 133, 130, 0.25);
+    }
+
+    button:hover {
+      background: #cf706e;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #9a5756;
+      outline-offset: 3px;
+    }
+
+    #surprise {
+      min-height: 28px;
+      margin: 18px 0 0;
+      color: #bc6564;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 25px;
+      color: #b19d98;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="heart" aria-hidden="true">♥</p>
+    <h1>给你的一封小小情书</h1>
+    <p class="intro">有些心意，想认真地告诉你</p>
+
+    <section class="note" aria-label="写给你的话">
+      <p>遇见你之后，平凡的日子也变得闪闪发亮。<br>谢谢你出现在我的生活里。<br>希望以后也能和你一起，收藏更多快乐的时光。</p>
+    </section>
+
+    <button id="surprise-button" type="button">点这里收下我的心意</button>
+    <p id="surprise" aria-live="polite"></p>
+    <footer>今天也想对你说：有你真好。</footer>
+  </main>
+
+  <script>
+    const button = document.querySelector("#surprise-button");
+    const message = document.querySelector("#surprise");
+
+    button.addEventListener("click", () => {
+      message.textContent = "❤️ 喜欢你，今天、明天，还有以后的每一天。";
+      button.textContent = "心意已送达";
+    });
+  </script>
+</body>
+</html>
